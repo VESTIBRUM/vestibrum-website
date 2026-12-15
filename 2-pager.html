@@ -1039,6 +1039,33 @@ footer {
     </script>
   </div>
 
+  <div class="demo-video">
+    <video id="vitals-video" controls playsinline preload="metadata" poster="/media/otoli-vitals-demo-poster-v1.jpg">
+      <source src="/media/otoli-vitals-demo-v1.mp4" type="video/mp4">
+      Your browser cannot play this video.
+    </video>
+    <script>
+    (function () {
+      var v = document.getElementById('vitals-video');
+      if (!v) return;
+      var played = false, ninety = false;
+      v.addEventListener('play', function () {
+        if (played) return;
+        played = true;
+        window.umami && window.umami.track('Vitals video play');
+      });
+      v.addEventListener('timeupdate', function () {
+        if (ninety || !v.duration) return;
+        if (v.currentTime / v.duration >= 0.9) {
+          ninety = true;
+          window.umami && window.umami.track('Vitals video 90%');
+        }
+      });
+    })();
+    </script>
+  </div>
+  <p class="demo-note">Vitals testbed. A thin piezo strip under the sheet senses heart rate and breathing, computed on a Raspberry Pi and checked against a pulse oximeter.</p>
+
   <div class="demo-points">
     <div class="demo-point">
       <span class="traction-label">Hears the right sound</span>
